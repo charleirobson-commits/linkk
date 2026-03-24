@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Acessibilidade Urbana</title>
+</head>
+<body>
+  <h1>Locais Acessíveis</h1>
+
+  <input type="text" id="busca" placeholder="Buscar local..." />
+  <button onclick="buscar()">Buscar</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    const locais = [
+      { nome: "Praça Central", acessivel: true },
+      { nome: "Shopping X", acessivel: true },
+      { nome: "Restaurante Y", acessivel: false }
+    ];
+
+    function buscar() {
+      const termo = document.getElementById("busca").value.toLowerCase();
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+
+      locais.forEach(local => {
+        if (local.nome.toLowerCase().includes(termo)) {
+          const item = document.createElement("li");
+          item.textContent = local.nome + (local.acessivel ? " ✅" : " ❌");
+          lista.appendChild(item);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
